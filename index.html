@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Attrape l’étoile</title>
+<style>body{margin:0;background:#101a3a;color:#fff;font:18px system-ui;text-align:center}#zone{position:relative;height:65vh;margin:12px;border:2px solid #4b6bd6;border-radius:16px}button{font:inherit;cursor:pointer}#star{position:absolute;left:40%;top:40%;font-size:56px;background:none;border:0;padding:0}#go{padding:12px 24px;border-radius:10px;border:0;background:#ffd23f}</style></head>
+<body><h1>Attrape l’étoile</h1><p>Score : <b id="s">0</b> | Temps : <b id="t">20</b> s</p><button id="go">Jouer</button><div id="zone"><button id="star" aria-label="Étoile">⭐</button></div>
+<script>
+const $=id=>document.getElementById(id);let score=0,time=0,timer;
+function move(){$("star").style.left=Math.random()*80+"%";$("star").style.top=Math.random()*80+"%"}
+$("go").onclick=()=>{clearInterval(timer);score=0;time=20;$("s").textContent=0;$("t").textContent=20;move();
+timer=setInterval(()=>{$("t").textContent=--time;if(time<=0){clearInterval(timer);$("go").textContent="Rejouer"}},1000)};
+$("star").onclick=()=>{if(time>0){$("s").textContent=++score;move()}};
+</script></body></html>
